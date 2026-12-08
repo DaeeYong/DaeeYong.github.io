@@ -72,45 +72,21 @@ strong { font-weight: 650; }
 }
 
 .theme-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  min-height: 2rem;
-  padding: 0 0.25rem;
-  border: 0;
-  border-radius: 0.3rem;
+  display: inline-grid;
+  place-items: center;
+  width: 2.125rem;
+  height: 2.125rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
   background: transparent;
   color: var(--muted);
-  font: inherit;
-  font-size: 0.8rem;
-  font-weight: 600;
-  white-space: nowrap;
   cursor: pointer;
 }
+.theme-toggle:hover { color: var(--blue); border-color: currentColor; }
 .theme-toggle[hidden] { display: none; }
-.theme-toggle:hover { color: var(--blue); background: var(--tint); }
-.theme-track {
-  display: flex;
-  align-items: center;
-  width: 1.7rem;
-  height: 1rem;
-  padding-inline: 2px;
-  border: 1px solid currentColor;
-  border-radius: 1rem;
-}
-.theme-track::before {
-  content: "";
-  width: 0.625rem;
-  height: 0.625rem;
-  border-radius: 50%;
-  background: currentColor;
-}
-.theme-toggle[aria-pressed="true"] .theme-track {
-  justify-content: flex-end;
-  border-color: var(--blue);
-  background: var(--blue);
-  color: var(--surface);
-}
+.theme-toggle[aria-pressed="false"] .theme-sun,
+.theme-toggle[aria-pressed="true"] .theme-moon { display: none; }
 
 .page-content { flex: 1; padding-block: clamp(2rem, 4vw, 3.4rem) 3.5rem; }
 .profile {
