@@ -1,306 +1,262 @@
-/* ========== 기본 설정 ========== */
-html, body {
-    margin: 0; padding: 0;
-    font-family: 'Noto Sans', sans-serif;
-    color: #333;
-    background: #fafafa;
-  }
-  
-  /* 전체 컨테이너 폭 제한 & 중앙 정렬 */
-  .wrapper {
-    max-width: 1000px;
-    margin: 0 auto;
-    padding: 0 20px;
-  }
-
-ul {
-  font-size: 17px;
+:root {
+  --ink: #222b36;
+  --muted: #536171;
+  --blue: #315678;
+  --line: #cdd6de;
+  --soft-line: #e4e9ed;
+  --tint: #f2f5f8;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+  font-family: "Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: #fff;
+  scroll-padding-top: 5.5rem;
 }
-  
 
-  /* ========== 헤더(네비게이션) ========== */
-  .site-header {
-    position: sticky;
-    top: 0;
-    border-bottom: 1px solid #eee;
-    margin-bottom: 20px;
-    background: #ffffff;
-    position: sticky;
-  }
-  
-  .site-header .wrapper {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    height: 60px; /* 헤더 높이 조절 */
-  }
-  
-  .site-title {
-    font-size: 22px;
-    font-weight: 700;
-    text-decoration: none;
-    color: #333;
-  }
-  
-  .site-nav {
-    display: flex;
-    gap: 20px;
-  }
-  
-  .site-nav a {
-    text-decoration: none;
-    color: #333;
-    font-size: 16px;
-    font-weight: 500;
-  }
-  
-  .site-nav a:hover {
-    text-decoration: underline;
-  }
-  
-  /* ========== 본문 기본 ========== */
-  main {
-    margin-top: 0; /* 헤더와의 간격은 헤더 쪽 margin-bottom으로 조절 */
-  }
-  
-  /* 섹션 구분: Updates, Publications 등 */
-  section {
-    margin-bottom: 40px;
-    /* section 사이에 얇은 선을 두고 싶다면:
-       border-bottom: 1px solid #eee; 
-       padding-bottom: 20px; 
-    */
-  }
-  
-  /* ========== 제목(Heading) 스타일 ========== */
-  h1, h2, h3, h4 {
-    font-family: 'Noto Sans', sans-serif;
-    font-weight: 600;
-    color: #222;
-    margin-top: 0;
-  }
-  
-  h1 {
-    font-size: 28px; /* 메인 타이틀 크기 */
-    margin-bottom: 10px;
-  }
-  
-  h2 {
-    font-size: 24px;
-    margin-bottom: 10px;
-  }
-  
-  h3 {
-    font-size: 20px;
-    margin-bottom: 8px;
-  }
-  
-  /* ========== 소개 섹션 ========== */
-  /* 프로필 컨테이너 */
-  .profile-container {
-    display: flex;
-    align-items: center;
-    gap: 30px;
-    margin: 40px 0;
-  }
-  
-  /* 프로필 사진 */
-  .profile-img {
-    width: 150px;
-    height: 150px;
-    object-fit: cover;
-    border-radius: 8px; /* 조금만 둥글게 */
-    border: 1px solid #ddd; /* 얇은 테두리로 차분한 느낌 */
-  }
-  
-  /* 소개 텍스트 */
-  .profile-text {
-    font-size: 17px;
-    line-height: 1.6;
-  }
-  
-  /* ========== 버튼 ========== */
-  .buttons {
-    margin-top: 15px;
-  }
-  
-  .btn {
-    display: inline-block;
-    padding: 8px 16px;
-    margin-right: 10px;
-    border: 1px solid #999;
-    border-radius: 6px;
-    background: #fff;
-    text-decoration: none;
-    color: #333;
-    font-weight: 500;
-    font-size: 15px;
-    transition: background 0.3s, border-color 0.3s;
-  }
-  
-  .btn:hover {
-    background: #f5f5f5;
-    border-color: #666;
-  }
-  
-  /* ========== Updates 섹션 ========== */
-  .updates {
-    font-size: 16px;
-    line-height: 1.6;
-  }
-  
-  .updates li {
-    margin-bottom: 8px;
-  }
-  
-  /* ========== Publications 섹션 ========== */
-  .publications h2 {
-    margin-bottom: 20px;
-  }
-  
-  .publications-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
-  
-  .publications-list li {
-    display: flex;
-    gap: 15px;
-    margin-bottom: 20px;
-    align-items: center;
-  }
-  
-  .publication-image {
-    width: 100px;
-    height: 70px;
-    object-fit: cover;
-    border-radius: 4px;
-    border: 1px solid #ddd;
-  }
-  
-  .publication-info {
-    flex: 1;
-  }
-  
-  .publication-title {
-    font-weight: 600;
-    margin-bottom: 5px;
-  }
-  
-  .publication-meta {
-    font-size: 14px;
-    color: #666;
-    margin-bottom: 5px;
-  }
-  
-  .publication-links a {
-    margin-right: 8px;
-    font-size: 14px;
-    color: #2a5db0; /* 파란색 링크 */
-  }
-  .publication-links a:hover {
-    text-decoration: underline;
-  }
-  
-  /* ========== 푸터(선택 사항) ========== */
-  .site-footer {
-    margin-top: 40px;
-    padding: 20px 0;
-    text-align: center;
-    font-size: 14px;
-    color: #999;
-    border-top: 1px solid #eee;
-  }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; font-size: 1rem; line-height: 1.6; }
+a { color: var(--blue); text-underline-offset: 0.2em; }
+a:hover { color: #183954; text-decoration: underline; }
+a:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { line-height: 1.3; }
+strong { font-weight: 650; }
 
-/* ========== 프로젝트 부분(선택 사항) ========== */
-/* 프로젝트 카드 전체 컨테이너 */
-.projects-container {
+.wrapper {
+  width: min(54rem, calc(100% - var(--gutter) - var(--gutter)));
+  margin-inline: auto;
+}
+
+.site-header {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  border-bottom: 1px solid var(--soft-line);
+  background: #fff;
+}
+
+.header-inner, .footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.header-inner { min-height: 3.75rem; }
+.site-name {
+  color: var(--ink);
+  font-size: 1.13rem;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  text-decoration: none;
+}
+
+.site-nav { display: flex; flex-wrap: wrap; gap: 1.35rem; }
+.site-nav a {
+  padding-block: 0.4rem 0.28rem;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.site-nav a:hover, .site-nav a[aria-current] {
+  color: var(--blue);
+  border-color: var(--blue);
+}
+
+.page-content { flex: 1; padding-block: clamp(2rem, 4vw, 3.4rem) 3.5rem; }
+.profile {
+  display: grid;
+  grid-template-columns: 12.5rem minmax(0, 1fr);
+  grid-template-areas: "portrait name" "portrait bio";
+  align-items: start;
+  column-gap: clamp(1.8rem, 4vw, 3rem);
+}
+
+.portrait {
+  grid-area: portrait;
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.65rem;
+}
+
+.profile h1 {
+  grid-area: name;
+  margin: -0.08em 0 0.65rem;
+}
+
+.profile h1, .events-page h1 {
+  font-size: clamp(2rem, 3.6vw, 2.65rem);
+  letter-spacing: -0.05em;
+}
+
+.profile-copy { grid-area: bio; }
+.profile-copy p { font-size: 0.96rem; }
+.profile-copy p + p { margin-top: 0.5rem; }
+.profile-links, .paper-links, .seminar-years {
   display: flex;
   flex-wrap: wrap;
-  gap: 20px;
-  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
 }
 
-/* 개별 프로젝트 카드 */
-.project {
-  background: #ffffff;
-  border-radius: 12px;
-  padding: 18px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
-  flex: 1 1 calc(33.333% - 20px); /* 반응형: 3개씩 배치 */
-  min-width: 280px;
-}
-
-.project:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
-}
-
-/* 프로젝트 제목 스타일 */
-.project-header h3 {
-  margin-bottom: 8px;
-  font-size: 18px;
-  font-weight: bold;
-}
-
-.project-header a {
+.profile-links { margin-top: 1rem; }
+.profile-links a {
+  padding: 0.27rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 0.3rem;
+  font-size: 0.82rem;
+  font-weight: 600;
   text-decoration: none;
-  color: #0056b3;
-  transition: color 0.2s;
 }
 
-.project-header a:hover {
-  color: #003d82;
+.profile-links a:hover { background: var(--tint); border-color: var(--blue); }
+.cv-section { margin-top: clamp(2.2rem, 4vw, 3rem); }
+.cv-section > h2 {
+  margin: 0 0 1.1rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--line);
+  color: #384654;
+  font-size: 1.04rem;
+  font-weight: 700;
+  letter-spacing: 0.065em;
+  text-transform: uppercase;
 }
 
-/* 프로젝트 설명 스타일 */
-.project-desc {
-  font-size: 15px;
-  color: #555;
-  margin-bottom: 12px;
-  line-height: 1.4;
+.dated-list, .publication-list, .seminar-years {
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
-/* GitHub 버튼 스타일 */
-.project-footer {
-  text-align: right;
+.dated-list { display: grid; gap: 0.65rem; }
+.dated-list li {
+  display: grid;
+  grid-template-columns: 7.1rem minmax(0, 1fr);
+  column-gap: 1rem;
+  align-items: baseline;
+  font-size: 0.94rem;
 }
 
-.github-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 14px;
-  background: #333;
-  color: white;
-  border-radius: 6px;
-  font-weight: bold;
-  font-size: 14px;
-  text-decoration: none;
-  transition: background 0.3s ease-in-out;
+.dated-list time, .period {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
-.github-button:hover {
-  background: #000;
-}
-
-/* 아이콘 스타일 (Font Awesome) */
-.github-button i {
-  font-size: 16px;
-}
-
-/* 더미 박스 스타일 */
-/* Coming Soon 박스 스타일 */
-.dummy-project {
+.publication {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center; /* 텍스트 가로 중앙 정렬 */
-  background: #f3f3f3;
-  color: #777;
-  font-style: italic;
-  min-height: 120px; /* 높이를 일정하게 설정 */
+  align-items: start;
+  gap: 1.5rem;
+}
+
+.publication + .publication, .academic-group + .academic-group {
+  margin-top: 1.1rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--soft-line);
+}
+
+.paper-figure {
+  flex: 0 0 25%;
+  padding: 0.45rem;
+  border: 1px solid var(--soft-line);
+  border-radius: 0.4rem;
+}
+
+.paper-figure img { display: block; width: 100%; height: auto; }
+.paper-details { min-width: 0; }
+.paper-details h3 { font-size: 1.05rem; line-height: 1.45; }
+.paper-details p { margin-top: 0.45rem; font-size: 0.9rem; }
+.paper-venue {
+  display: inline-block;
+  max-width: 100%;
+  margin-bottom: 0.55rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 1rem;
+  background: #eaf0f5;
+  color: var(--blue);
+  font-size: 0.82rem;
+  font-weight: 650;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.paper-links { margin-top: 0.5rem; gap: 1rem; }
+.paper-links a, .seminar-years a { font-size: 0.88rem; font-weight: 600; }
+
+.academic-group {
+  display: grid;
+  grid-template-columns: 10.5rem minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: baseline;
+}
+
+.academic-group h3 { font-size: 1rem; }
+.academic-group .dated-list { gap: 0.85rem; }
+.course-code { color: var(--muted); margin-right: 0.3rem; font-size: 0.86rem; }
+.seminar-years { gap: 0.75rem 2rem; }
+.seminar-years a { display: inline-block; padding-block: 0.25rem; }
+
+.events-page h1 {
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid var(--line);
+}
+.events-empty { margin-top: 1.25rem; color: var(--muted); }
+.event-album { margin-top: 1.75rem; }
+.event-album + .event-album { padding-top: 1.75rem; border-top: 1px solid var(--soft-line); }
+.event-album h2 { font-size: 1.3rem; overflow-wrap: anywhere; }
+.event-meta, .event-photos figcaption { color: var(--muted); font-size: 0.88rem; }
+.event-meta { margin-top: 0.3rem; }
+.event-photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 1.25rem 1rem;
+  margin-top: 1rem;
+}
+.event-photos figure { min-width: 0; margin: 0; }
+.event-photos a { display: block; border-radius: 0.45rem; }
+.event-photos img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: inherit;
+  background: var(--tint);
+}
+.event-photos figcaption { margin-top: 0.4rem; overflow-wrap: anywhere; }
+
+.site-footer { border-top: 1px solid var(--soft-line); }
+.footer-inner { padding-block: 1.3rem; color: var(--muted); font-size: 0.8rem; }
+.footer-inner a { color: inherit; }
+.post-header, .post-content p { margin-bottom: 1rem; }
+
+@media (max-width: 44rem) {
+  :root { scroll-padding-top: 6.5rem; }
+  .header-inner { position: relative; flex-direction: column; align-items: stretch; gap: 0; padding-block: 0.5rem 0.35rem; }
+  .site-name { align-self: flex-start; }
+  .site-nav { justify-content: space-between; gap: 0.25rem; }
+  .site-nav a { font-size: 0.8rem; }
+  .site-nav .events-link { position: absolute; inset-inline-end: 0; top: 0.4rem; }
+  .profile { grid-template-columns: 9rem minmax(0, 1fr); column-gap: 1.5rem; }
+  .academic-group { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+}
+
+@media (max-width: 35rem) {
+  .profile {
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    grid-template-areas: "portrait name" "bio bio";
+    align-items: center;
+    gap: 1rem;
+  }
+  .profile h1 { margin: 0; }
+  .dated-list li { grid-template-columns: 6.6rem minmax(0, 1fr); gap: 0.65rem; }
+  .publication { flex-direction: column; gap: 0.85rem; }
+  .paper-figure { flex: none; width: min(15rem, 100%); }
+  .footer-inner { flex-wrap: wrap; gap: 0.35rem 1rem; }
+}
+
+@media (max-width: 24rem) {
+  .site-nav a { font-size: 0.75rem; }
 }

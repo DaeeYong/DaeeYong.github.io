@@ -1,0 +1,10 @@
+# 학회를 추가할 때 아래 예시를 복사해 주석(#)을 풀고 내용을 입력하세요.
+# assets/images/events/ 아래에 folder와 같은 이름의 폴더를 만들고 JPG, PNG, WebP, AVIF 또는 GIF 사진을 넣으세요.
+# 앨범은 최신 날짜순, 사진은 파일명순으로 표시됩니다. location과 captions는 선택 사항입니다.
+#
+# - title: "학회명"
+#   date: "2026-01-15"
+#   location: "도시, 국가"
+#   folder: "conference-name"
+#   captions:
+#     "01-session.jpg": "사진 설명"

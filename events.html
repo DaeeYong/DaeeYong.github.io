@@ -1,0 +1,47 @@
+---
+layout: default
+title: Events
+page_title: "Events · DaeYong Kim"
+page_description: "Conference photo albums from DaeYong Kim."
+permalink: /events/
+---
+
+<article class="events-page">
+  <h1>Events</h1>
+  {% assign empty_list = '' | split: '' %}
+  {% assign albums = site.data.events | default: empty_list | sort: 'date' | reverse %}
+  {% assign image_types = '.jpg .jpeg .png .webp .avif .gif' | split: ' ' %}
+  {% assign has_albums = false %}
+  {% for album in albums %}
+    {% assign folder = '/assets/images/events/' | append: album.folder | append: '/' %}
+    {% assign files = site.static_files | where_exp: 'file', 'file.path contains folder' | sort: 'path' %}
+    {% assign photos = empty_list %}
+    {% for file in files %}
+      {% assign extension = file.extname | downcase %}
+      {% if image_types contains extension %}{% assign photos = photos | push: file %}{% endif %}
+    {% endfor %}
+    {% if photos.size == 0 %}{% continue %}{% endif %}
+    {% assign has_albums = true %}
+    <section class="event-album">
+      <h2>{{ album.title | escape }}</h2>
+      <p class="event-meta">
+        <time datetime="{{ album.date | date: '%Y-%m-%d' }}">{{ album.date | date: '%b %-d, %Y' }}</time>
+        {% if album.location %} · {{ album.location | escape }}{% endif %}
+      </p>
+      <div class="event-photos">
+        {% for photo in photos %}
+          {% assign caption = album.captions[photo.name] %}
+          {% capture fallback_alt %}Photo {{ forloop.index }} from {{ album.title }}{% endcapture %}
+          {% assign photo_url = photo.path | relative_url | escape %}
+          <figure>
+            <a href="{{ photo_url }}">
+              <img src="{{ photo_url }}" alt="{{ caption | default: fallback_alt | escape }}" loading="lazy" decoding="async">
+            </a>
+            {% if caption %}<figcaption>{{ caption | escape }}</figcaption>{% endif %}
+          </figure>
+        {% endfor %}
+      </div>
+    </section>
+  {% endfor %}
+  {% unless has_albums %}<p class="events-empty">Conference photos will appear here.</p>{% endunless %}
+</article>

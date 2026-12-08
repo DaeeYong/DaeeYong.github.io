@@ -1,12 +1,15 @@
+{% assign home_path = '/' | relative_url %}
+{% if page.url == '/' %}{% assign home_path = '' %}{% endif %}
 <header class="site-header">
-  <div class="wrapper">
-    <nav class="site-nav">
-      <a href="#about">About</a>
-      <a href="#educations">Educations</a>
-      <a href="#experiments">Experiments</a>
-      <a href="#publications">Publications</a>
-      <a href="#projects">Projects</a>
-      <a href="#seminars">Seminars</a>
+  <div class="wrapper header-inner">
+    <a class="site-name" href="{{ home_path }}#about">{{ site.title | escape }}</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="{{ home_path }}#about">About</a>
+      <a href="{{ home_path }}#updates">Updates</a>
+      <a href="{{ home_path }}#publications">Publications</a>
+      <a href="{{ home_path }}#academic">Academic</a>
+      <a href="{{ home_path }}#seminars">Seminars</a>
+      <a class="events-link" href="{{ '/events/' | relative_url }}"{% if page.url == '/events/' %} aria-current="page"{% endif %}>Events</a>
     </nav>
   </div>
 </header>

@@ -1,15 +1,25 @@
-<ul style="list-style-type: none; padding: 0;">
+{% assign author_emphasis = site.title | escape | prepend: '<strong>' | append: '</strong>' %}
+<ul class="publication-list">
   {% for paper in site.data.publications %}
-  <li style="display: flex; align-items: center; margin-bottom: 20px;">
-    <img src="{{ paper.image }}" alt="{{ paper.title }}" style="width: 150px; margin-right: 20px; border-radius: 8px;">
-    <div>
-      <strong>{{ paper.title }}</strong><br>
-      {{ paper.authors }}<br>
-      <em>{{ paper.conference }}</em><br>
-      <a href="{{ paper.links.project }}">Project</a> |
-      <a href="{{ paper.links.paper }}">Paper</a> |
-      <a href="{{ paper.links.code }}">Code</a>
-    </div>
-  </li>
+    <li class="publication">
+      {% if paper.image %}
+        <div class="paper-figure">
+          <img src="{{ paper.image | relative_url | escape }}" alt="{{ paper.title | escape }}" loading="lazy">
+        </div>
+      {% endif %}
+      <div class="paper-details">
+        {% assign venue = paper.venue | default: paper.journal | default: paper.conference %}
+        {% if venue %}<span class="paper-venue">{{ venue | escape }}</span>{% endif %}
+        <h3>{{ paper.title | escape }}</h3>
+        <p>{{ paper.authors | escape | replace: site.title, author_emphasis }}</p>
+        <div class="paper-links">
+          {% for resource in paper.links %}
+            {% if resource[1] and resource[1] != '' and resource[1] != '#' %}
+              <a href="{{ resource[1] | relative_url | escape }}">{{ resource[0] | capitalize | escape }} <span aria-hidden="true">↗</span></a>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    </li>
   {% endfor %}
 </ul>

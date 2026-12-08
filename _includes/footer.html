@@ -1,14 +1,6 @@
 <footer class="site-footer">
-    <div class="wrapper">
-      <p>&copy; {{ site.time | date: "%Y" }} {{ site.title }}. All rights reserved.</p>
-      <p>contact: {{site.email}}</p>
-      <!--
-      <nav class="footer-nav">
-        <a href="{{ site.baseurl }}/">Home</a> |
-        <a href="{{ site.baseurl }}/about">About</a> |
-        <a href="{{ site.baseurl }}/contact">Contact</a>
-      </nav>
-      -->
-      
-    </div>
-  </footer>
+  <div class="wrapper footer-inner">
+    <span>&copy; {{ site.time | date: "%Y" }} {{ site.title | escape }}. All rights reserved.</span>
+    {% if site.email %}<a href="mailto:{{ site.email | escape }}">{{ site.email | escape }}</a>{% endif %}
+  </div>
+</footer>

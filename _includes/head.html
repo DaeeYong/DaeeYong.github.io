@@ -1,21 +1,16 @@
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ page.page_title }} - {{ page.page_description }}</title>
-    <!-- Noto Sans 웹 폰트 적용 -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&display=swap" rel="stylesheet">
-
-  <!-- Open Graph (OG) 태그 추가 -->
-  <meta property="og:title" content="{% if page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}">
-  <meta property="og:description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
-  <meta property="og:image" content="{% if page.image %}{{ site.url }}{{ page.image }}{% else %}{{ site.url }}/assets/images/default-preview.png{% endif %}">
-  <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% assign title = page.page_title | default: page.title | default: site.title %}
+  {% assign description = page.page_description | default: page.description | default: site.description %}
+  <title>{{ title | escape }}</title>
+  <meta name="description" content="{{ description | escape }}">
+  <meta property="og:title" content="{{ title | escape }}">
+  <meta property="og:description" content="{{ description | escape }}">
+  <meta property="og:image" content="{{ page.image | default: '/assets/images/preview.png' | absolute_url }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
   <meta name="twitter:card" content="summary_large_image">
-  
-  <!-- 스타일시트 적용 -->
-  <link rel="stylesheet" href="{{ site.baseurl }}/assets/styles.css">
-  </head>
-
-  
+  <link rel="icon" href="{{ '/assets/images/profile.jpg' | relative_url }}" type="image/jpeg">
+  <link rel="stylesheet" href="{{ '/assets/styles.css' | relative_url }}">
+  {% if page.layout == 'home' %}<script defer src="{{ '/assets/section-nav.js' | relative_url }}"></script>{% endif %}
+</head>
