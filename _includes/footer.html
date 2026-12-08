@@ -2,5 +2,6 @@
   <div class="wrapper footer-inner">
     <span>&copy; {{ site.time | date: "%Y" }} {{ site.title | escape }}. All rights reserved.</span>
     {% if site.email %}<a href="mailto:{{ site.email | escape }}">{{ site.email | escape }}</a>{% endif %}
+    {% if page.hide_nav %}{% include theme-toggle.html %}{% endif %}
   </div>
 </footer>

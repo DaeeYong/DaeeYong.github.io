@@ -9,7 +9,10 @@
       <a href="{{ home_path }}#publications">Publications</a>
       <a href="{{ home_path }}#academic">Academic</a>
       <a href="{{ home_path }}#seminars">Seminars</a>
-      <a class="events-link" href="{{ '/events/' | relative_url }}"{% if page.url == '/events/' %} aria-current="page"{% endif %}>Events</a>
+      <span class="nav-tools">
+        <a href="{{ '/events/' | relative_url }}"{% if page.url == '/events/' %} aria-current="page"{% endif %}>Events</a>
+        {% include theme-toggle.html %}
+      </span>
     </nav>
   </div>
 </header>

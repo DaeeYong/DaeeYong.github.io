@@ -1,0 +1,53 @@
+<style id="dark-palette" media="(prefers-color-scheme: dark)">
+  :root {
+    color-scheme: dark;
+    --surface: #171d24;
+    --ink: #edf1f5;
+    --muted: #b5c1cc;
+    --blue: #9cc9eb;
+    --link-hover: #cbe6fb;
+    --heading: #d2dbe4;
+    --badge: #253848;
+    --line: #49596a;
+    --soft-line: #35414e;
+    --tint: #24303c;
+  }
+</style>
+<script>
+  (() => {
+    const key = 'daeeyong-cv-theme';
+    const palette = document.getElementById('dark-palette');
+    const system = window.matchMedia(palette.media);
+    let button;
+
+    function syncButton() {
+      if (button) button.setAttribute('aria-pressed', String(window.matchMedia(palette.media).matches));
+    }
+
+    function apply(preference) {
+      if (preference === 'dark') palette.media = 'all';
+      else if (preference === 'light') palette.media = 'not all';
+      else palette.media = system.media;
+      syncButton();
+    }
+
+    // Restore the saved choice before the page body is painted.
+    try { apply(localStorage.getItem(key)); } catch { /* The system palette still works. */ }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      button = document.getElementById('theme-toggle');
+      if (!button) return;
+      syncButton();
+      button.hidden = false;
+      button.addEventListener('click', () => {
+        const theme = button.getAttribute('aria-pressed') === 'true' ? 'light' : 'dark';
+        apply(theme);
+        try { localStorage.setItem(key, theme); } catch { /* Keep this page's selection. */ }
+      });
+    });
+    system.addEventListener('change', syncButton);
+    window.addEventListener('storage', event => {
+      if (event.key === key || event.key === null) apply(event.newValue);
+    });
+  })();
+</script>

@@ -11,6 +11,7 @@
   <meta property="og:url" content="{{ page.url | absolute_url }}">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="{{ '/assets/images/profile.jpg' | relative_url }}" type="image/jpeg">
-  <link rel="stylesheet" href="{{ '/assets/styles.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/styles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  {% include theme.html %}
   {% if page.layout == 'home' %}<script defer src="{{ '/assets/section-nav.js' | relative_url }}"></script>{% endif %}
 </head>
