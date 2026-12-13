@@ -8,3 +8,9 @@
 #   folder: "conference-name"
 #   captions:
 #     "01-session.jpg": "사진 설명"
+
+- title: "Events 테스트 앨범"
+  date: "2026-12-13"
+  folder: "test-album"
+  captions:
+    "01-landscape.png": "산과 해를 그린 테스트 이미지입니다. 행사 사진을 올리면 이 자리에 사진 설명이 표시됩니다."
