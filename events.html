@@ -25,7 +25,19 @@ permalink: /events/
     <section class="event-album">
       <h2>{{ album.title | escape }}</h2>
       <p class="event-meta">
-        <time datetime="{{ album.date | date: '%Y-%m-%d' }}">{{ album.date | date: '%b %-d, %Y' }}</time>
+        {% assign start_date = album.date | date: '%Y-%m-%d' %}
+        {% assign end_date = album.end_date | date: '%Y-%m-%d' %}
+        {% assign start_format = '%b %-d, %Y' %}
+        {% assign end_format = '%b %-d, %Y' %}
+        {% if end_date > start_date %}
+          {% assign start_year = start_date | slice: 0, 4 %}
+          {% assign end_year = end_date | slice: 0, 4 %}
+          {% assign start_month = start_date | slice: 0, 7 %}
+          {% assign end_month = end_date | slice: 0, 7 %}
+          {% if start_year == end_year %}{% assign start_format = '%b %-d' %}{% endif %}
+          {% if start_month == end_month %}{% assign end_format = '%-d, %Y' %}{% endif %}
+        {% endif %}
+        <time datetime="{{ start_date }}">{{ start_date | date: start_format }}</time>{% if end_date > start_date %}–<time datetime="{{ end_date }}">{{ end_date | date: end_format }}</time>{% endif %}
         {% if album.location %} · {{ album.location | escape }}{% endif %}
       </p>
       <div class="event-photos">

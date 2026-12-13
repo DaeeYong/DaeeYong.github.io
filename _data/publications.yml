@@ -1,3 +1,12 @@
+- title: "ContactVision: Learning Foot Contact from Video for Physically Plausible Gait Animation"
+  authors: "Daeyong Kim, Gyuseok Yi, and Ri Yu"
+  venue: "Eurographics 2026"
+  links:
+    paper: ""
+    project: "#"
+    code: "https://github.com/DaeeYong/ContactVision"
+  image: "assets/images/publications/ContactVision.png"
+
 - title: "The novel Gait Cycle Detection Network (GCDN) for Video based gait Analysis based on single 2D RGB video"
   authors: "DaeYong Kim, YeonSu Lee, YuKyeom Kim, JungHwan Shin, Clint Hansen, Walter Maetzler, and Ri Yu"
   venue: "International Congress of Parkinson's Disease and Movement Disorders (2024)"
@@ -5,4 +14,4 @@
     paper: "https://www.mdsabstracts.org/abstract/the-novel-gait-cycle-detection-network-gcdn-for-video-based-gait-analysis-based-on-single-2d-rgb-video/"
     project: "#"
     code: "#"
-  image: "assets/images/publications/1.png"
+  image: "assets/images/publications/mds.png"

@@ -4,31 +4,44 @@
 #
 # - title: "학회명"
 #   date: "2026-01-15"
+#   end_date: "" <- 옵션임
 #   location: "도시, 국가"
 #   folder: "conference-name"
 #   captions:
 #     "01-session.jpg": "사진 설명"
 
-- title: "Events 테스트 앨범"
-  date: "2026-12-13"
-  folder: "test-album"
+- title: "Eurographics 2026"
+  location: "Aachen, Germany"
+  date: "2026-05-04"
+  end_date: "2026-05-08"
+  folder: "eg_2026"
   captions:
-    "01-landscape.png": "산과 해를 그린 테스트 이미지입니다. 행사 사진을 올리면 이 자리에 사진 설명이 표시됩니다."
-    "02-lake.png": "호수 건너편의 산과 물 위에 비친 햇빛."
-    "03-night.png": "해가 진 뒤 능선 위로 달과 별이 뜬 풍경."
 
-- title: "포스터 세션 (테스트)"
-  date: "2026-12-12"
-  folder: "poster-demo"
+- title: "KCGS 2025"
+  location: "Goseong, Korea"
+  date: "2025-07-08"
+  end_date: "2025-08-11"
+  folder: "kcgs_2025"
   captions:
-    "01-hall.png": "발표 순서에 맞춰 포스터 세 장을 전시장에 배치한 모습."
-    "02-chart.png": "포스터의 막대그래프를 확대한 장면."
-    "03-notes.png": "발표를 들으며 떠오른 질문을 한 장씩 적은 메모."
 
-- title: "연구 세미나 (테스트)"
-  date: "2026-12-11"
-  folder: "seminar-demo"
+- title: "MDS International Congress 2024"
+  location: "Philadelphia, PA, USA"
+  date: "2024-09-27"
+  end_date: "2024-10-01"
+  folder: "mds_2024"
   captions:
-    "01-stage.png": "세미나 시작 전, 첫 슬라이드를 띄워 둔 발표장."
-    "02-board.png": "토론 중 나온 세 가지 아이디어를 연결한 칠판 그림."
-    "03-notebook.png": "세미나를 마치며 토론 내용을 정리한 노트."
+
+- title: "KCGS 2024"
+  location: "Gyeongju, Korea"
+  date: "2024-07-09"
+  end_date: "2024-07-12"
+  folder: "kcgs_2024"
+  captions:
+
+- title: "Pacific Graphics 2023"
+  location: "Daejeon, Korea"
+  date: "2023-10-10"
+  end_date: "2023-10-13"
+  folder: "pg_2023"
+  captions:
+
